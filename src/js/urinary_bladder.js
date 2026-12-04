@@ -69,7 +69,7 @@ function generate_report(){
     let cb_tl_l_dsw_check = $('#cb_tl_l_dsw').is(':checked') ? "+" : " ";
     let cb_tl_l_iwn_check = $('#cb_tl_l_iwn').is(':checked') ? "+" : " ";
     report += `2. Tumor location / size
-    Tumor number: [${cb_tn_s_check}] Solitary   [${cb_tn_m_check}] Multiple
+    Tumor number: (${cb_tn_s_check}) Solitary   (${cb_tn_m_check}) Multiple
     Locations at the urinary bladder:
         [${cb_tl_na_check}] Not assessable
         At [${cb_tl_pwt_check}] Posterior wall or Trigone  [${cb_tl_rlw_check}] Right lateral wall  [${cb_tl_llw_check}] Left lateral wall

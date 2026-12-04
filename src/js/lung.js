@@ -255,8 +255,8 @@ function generate_report(){
             [${dm_pn_check}] Pleural nodules                  [${dm_pcn_check}] Pericardial nodules
             [${dm_pe_check}] Malignant pleural effusion       [${dm_pce_check}] Malignant pericardial effusion
         Extrathoracic: ${txt_dm_et}
-        [${dm_m1b_check}] M1b: Single extrathoracic metastasis (Single metastasis in single organ)
-        [${dm_m1c_check}] M1c: Multiple extrathoracic metastases
+        (${dm_m1b_check}) M1b: Single extrathoracic metastasis (Single metastasis in single organ)
+        (${dm_m1c_check}) M1c: Multiple extrathoracic metastases
            (${dm_m1c1_check}) M1c1: Multiple extrathoracic metastases in a single organ system
            (${dm_m1c2_check}) M1c2: Multiple extrathoracic metastases in multiple organ systems
 

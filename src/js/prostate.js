@@ -90,9 +90,9 @@ function generate_report(){
     [${ti_no_check}] No or Equivocal
     [${ti_yes_check}] Yes, if yes:
         Prostate
-            [${ti_loh_check}] One-half of one lobe or less
-            [${ti_moh_check}] More than one-half of one lobe but not both lobes
-            [${ti_bl_check}] Involves both lobes
+            (${ti_loh_check}) One-half of one lobe or less
+            (${ti_moh_check}) More than one-half of one lobe but not both lobes
+            (${ti_bl_check}) Involves both lobes
         Extracapsular extension     [${ti_ecr_check}] Right  [${ti_ecl_check}] Left
         Seminal vesicle invasion    [${ti_svr_check}] Right  [${ti_svl_check}] Left
         Pelvic sidewall             [${ti_psr_check}] Right  [${ti_psl_check}] Left

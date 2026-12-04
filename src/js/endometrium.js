@@ -85,8 +85,8 @@ function generate_report(){
     [${ti_no_check}] No or Equivocal
     [${ti_yes_check}] Yes, if yes:
         [${ti_uc_check}] Tumor in uterine corpus
-            [${ti_lhm_check}] Tumor limited to endometrium or invades less than one half of the myometrium
-            [${ti_mhm_check}] Tumor invades more than one half of the myometrium
+            (${ti_lhm_check}) Tumor limited to endometrium or invades less than one half of the myometrium
+            (${ti_mhm_check}) Tumor invades more than one half of the myometrium
         [${ti_cx_check}] Tumor invades stromal connective tissue of the cervix but does not extend beyond uterus
         [${ti_sa_check}] Tumor invades serosa &/or adnexa
         [${ti_pm_check}] Parametrial involvement

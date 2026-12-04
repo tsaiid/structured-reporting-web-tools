@@ -79,7 +79,7 @@ function generate_report(){
     // Tumor invasion depth
     report += "3. Tumor invasion depth\n";
     $('input[name="radios_tid"]').each(function(){
-        var item_str = ($(this).is(':checked') ? '[+] ' : '[-] ');
+        var item_str = ($(this).is(':checked') ? '(+) ' : '( ) ');
         var label_text = $(this).parent().find('label.form-check-label').first().text().trim().replace(/\s+/g, ' ');
         report += "    " + item_str + label_text;
         if ($(this).val() == "4b") {

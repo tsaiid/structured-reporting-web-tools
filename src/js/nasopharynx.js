@@ -175,7 +175,7 @@ function generate_report(){
         let m1a_chk = !is_m1b ? "+" : " ";
         let m1b_chk = is_m1b ? "+" : " ";
 
-        report += `\n        [${m1a_chk}] <= 3 lesions (M1a)    [${m1b_chk}] > 3 lesions (M1b)`;
+        report += `\n        (${m1a_chk}) <= 3 lesions (M1a)    (${m1b_chk}) > 3 lesions (M1b)`;
     } else {
         report += "___";
     }
