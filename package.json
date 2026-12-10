@@ -48,11 +48,5 @@
   "dependencies": {
     "@picocss/pico": "^2.1.1",
     "jquery": "^3.7.1"
-  },
-  "pnpm": {
-    "overrides": {
-      "@istanbuljs/load-nyc-config>js-yaml": "^4.1.0",
-      "minimatch": "^11.0.1"
-    }
   }
 }
