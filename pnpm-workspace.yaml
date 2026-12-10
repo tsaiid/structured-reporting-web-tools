@@ -8,6 +8,8 @@ allowBuilds:
 
 overrides:
   '@istanbuljs/load-nyc-config>js-yaml': ^4.1.0
+  css-what: ^8.1.0
+  glob: ^14.0.6
   lodash: ^4.17.23
   minimatch: ^11.0.1
 
