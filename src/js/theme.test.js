@@ -1,9 +1,19 @@
 import {
+  DEFAULT_PALETTES,
+  PALETTES,
+  getPalettesForTheme,
+  isValidPalette,
+  getDefaultPalette,
+  getPaletteStorageKey,
   getStoredTheme,
+  getStoredPalette,
+  getPreferredPalette,
   getSystemTheme,
   getPreferredTheme,
   applyTheme,
+  applyPalette,
   setTheme,
+  setPalette,
   toggleTheme,
   initTheme,
 } from './theme';
@@ -12,6 +22,7 @@ describe('Theme Management Module', () => {
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.removeAttribute('data-theme');
+    document.documentElement.removeAttribute('data-palette');
     delete window.matchMedia;
   });
 
@@ -171,6 +182,139 @@ describe('Theme Management Module', () => {
         }),
       ).not.toThrow();
       spy.mockRestore();
+    });
+  });
+
+  describe('Palette Management', () => {
+    test('exports expected defaults and mode-specific palettes', () => {
+      expect(DEFAULT_PALETTES).toEqual({ dark: 'dracula', light: 'default' });
+      expect(PALETTES.map((p) => p.id)).toEqual([
+        'dracula',
+        'default',
+        'github-light',
+        'tokyo-night',
+        'solarized',
+        'catppuccin',
+        'nord',
+        'gruvbox',
+        'monokai',
+        'one-dark',
+      ]);
+
+      expect(getPalettesForTheme('dark').map((p) => p.id)).toEqual([
+        'dracula',
+        'default',
+        'tokyo-night',
+        'solarized',
+        'catppuccin',
+        'nord',
+        'gruvbox',
+        'monokai',
+        'one-dark',
+      ]);
+
+      expect(getPalettesForTheme('light').map((p) => p.id)).toEqual([
+        'default',
+        'github-light',
+        'tokyo-night',
+        'solarized',
+        'catppuccin',
+        'nord',
+        'gruvbox',
+      ]);
+    });
+
+    test('validates palette IDs per mode and resolves defaults', () => {
+      expect(isValidPalette('tokyo-night')).toBe(true);
+      expect(isValidPalette('dracula', 'dark')).toBe(true);
+      expect(isValidPalette('dracula', 'light')).toBe(false);
+      expect(isValidPalette('monokai', 'dark')).toBe(true);
+      expect(isValidPalette('monokai', 'light')).toBe(false);
+      expect(isValidPalette('one-dark', 'dark')).toBe(true);
+      expect(isValidPalette('one-dark', 'light')).toBe(false);
+      expect(isValidPalette('github-light', 'light')).toBe(true);
+      expect(isValidPalette('github-light', 'dark')).toBe(false);
+      expect(isValidPalette('unknown')).toBe(false);
+      expect(isValidPalette(null)).toBe(false);
+
+      expect(getDefaultPalette('dark')).toBe('dracula');
+      expect(getDefaultPalette('light')).toBe('default');
+      expect(getPaletteStorageKey('dark')).toBe('theme_palette_dark');
+      expect(getPaletteStorageKey('light')).toBe('theme_palette_light');
+    });
+
+    test('falls back when a dark-only or light-only palette is used in the wrong mode', () => {
+      localStorage.setItem('theme_palette_light', 'dracula');
+      localStorage.setItem('theme_palette_dark', 'github-light');
+
+      expect(getStoredPalette('light')).toBeNull();
+      expect(getPreferredPalette('light')).toBe('default');
+      expect(applyPalette('dracula', 'light')).toBe('default');
+      expect(applyPalette('monokai', 'light')).toBe('default');
+
+      expect(getStoredPalette('dark')).toBeNull();
+      expect(getPreferredPalette('dark')).toBe('dracula');
+      expect(applyPalette('github-light', 'dark')).toBe('dracula');
+    });
+
+    test('stores and retrieves dark and light palettes independently', () => {
+      setTheme('dark');
+      expect(document.documentElement.getAttribute('data-palette')).toBe('dracula');
+
+      setPalette('tokyo-night', 'dark');
+      expect(localStorage.getItem('theme_palette_dark')).toBe('tokyo-night');
+      expect(document.documentElement.getAttribute('data-palette')).toBe('tokyo-night');
+
+      // 切換到 light 模式時應載入 light 預設值 (default)
+      setTheme('light');
+      expect(document.documentElement.getAttribute('data-palette')).toBe('default');
+
+      setPalette('solarized', 'light');
+      expect(localStorage.getItem('theme_palette_light')).toBe('solarized');
+      expect(document.documentElement.getAttribute('data-palette')).toBe('solarized');
+
+      // 切回 dark 模式時應自動恢復先前儲存的 tokyo-night
+      toggleTheme();
+      expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+      expect(document.documentElement.getAttribute('data-palette')).toBe('tokyo-night');
+
+      // 再切回 light 模式應恢復 solarized
+      toggleTheme();
+      expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+      expect(document.documentElement.getAttribute('data-palette')).toBe('solarized');
+    });
+
+    test('falls back to mode default when stored or applied palette is invalid', () => {
+      localStorage.setItem('theme_palette_dark', 'invalid-palette');
+      localStorage.setItem('theme_palette_light', 'invalid-palette');
+
+      expect(getStoredPalette('dark')).toBeNull();
+      expect(getPreferredPalette('dark')).toBe('dracula');
+      expect(getPreferredPalette('light')).toBe('default');
+
+      expect(applyPalette('non-existent', 'dark')).toBe('dracula');
+      expect(document.documentElement.getAttribute('data-palette')).toBe('dracula');
+
+      expect(applyPalette('non-existent', 'light')).toBe('default');
+      expect(document.documentElement.getAttribute('data-palette')).toBe('default');
+    });
+
+    test('handles localStorage errors safely in palette helpers', () => {
+      const originalGetItem = localStorage.getItem;
+      const originalSetItem = localStorage.setItem;
+      localStorage.getItem = jest.fn(() => {
+        throw new Error('Access denied');
+      });
+      localStorage.setItem = jest.fn(() => {
+        throw new Error('QuotaExceededError');
+      });
+
+      expect(getStoredPalette('dark')).toBeNull();
+      expect(() => setPalette('nord', 'dark')).not.toThrow();
+      expect(document.documentElement.getAttribute('data-palette')).toBe('nord');
+
+      localStorage.getItem = originalGetItem;
+      localStorage.setItem = originalSetItem;
     });
   });
 });

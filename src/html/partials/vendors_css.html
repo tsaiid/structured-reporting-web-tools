@@ -2,13 +2,22 @@
 <script>
   (function() {
     var root = document.documentElement;
-    // 首幀渲染階段暫停所有過渡動畫，避免換頁時出現 Sidebar 展開後再縮合或開關滑動閃爍
+    // 首幀繪製階段暫停所有過渡動畫，避免換頁時出現 Sidebar 展開後再縮合或開關滑動閃爍
     root.classList.add('preload-no-transition');
     try {
       var savedTheme = localStorage.getItem('theme');
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       var theme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : (prefersDark ? 'dark' : 'light');
       root.setAttribute('data-theme', theme);
+
+      var validDarkPalettes = ['dracula', 'default', 'tokyo-night', 'solarized', 'catppuccin', 'nord', 'gruvbox', 'monokai', 'one-dark'];
+      var validLightPalettes = ['default', 'github-light', 'tokyo-night', 'solarized', 'catppuccin', 'nord', 'gruvbox'];
+      var validPalettes = theme === 'dark' ? validDarkPalettes : validLightPalettes;
+      var paletteKey = theme === 'dark' ? 'theme_palette_dark' : 'theme_palette_light';
+      var defaultPalette = theme === 'dark' ? 'dracula' : 'default';
+      var savedPalette = localStorage.getItem(paletteKey);
+      var palette = validPalettes.indexOf(savedPalette) !== -1 ? savedPalette : defaultPalette;
+      root.setAttribute('data-palette', palette);
 
       if (localStorage.getItem('sidebar_collapsed_locked') === 'true') {
         root.setAttribute('data-sidebar-collapsed', 'true');
@@ -18,6 +27,7 @@
       }
     } catch (e) {
       root.setAttribute('data-theme', 'light');
+      root.setAttribute('data-palette', 'default');
     }
   })();
 </script>
@@ -26,16 +36,48 @@
   /* Critical CSS to prevent FOUC and initial transition flash */
   :root {
       color-scheme: light dark;
-      --sidebar-bg: #f8f9fa;
+      --sidebar-bg: #f9fafb;
+      --nav-bg: #f9fafb;
   }
+  /* Light Palettes Critical Backgrounds */
+  html[data-theme="light"][data-palette="github-light"],
+  html[data-theme="light"][data-palette="github-light"] body { background-color: #ffffff; --sidebar-bg: #f6f8fa; --nav-bg: #f6f8fa; }
+  html[data-theme="light"][data-palette="tokyo-night"],
+  html[data-theme="light"][data-palette="tokyo-night"] body { background-color: #e1e2e7; --sidebar-bg: #d5d6db; --nav-bg: #d5d6db; }
+  html[data-theme="light"][data-palette="solarized"],
+  html[data-theme="light"][data-palette="solarized"] body { background-color: #fdf6e3; --sidebar-bg: #eee8d5; --nav-bg: #eee8d5; }
+  html[data-theme="light"][data-palette="catppuccin"],
+  html[data-theme="light"][data-palette="catppuccin"] body { background-color: #eff1f5; --sidebar-bg: #e6e9ef; --nav-bg: #e6e9ef; }
+  html[data-theme="light"][data-palette="nord"],
+  html[data-theme="light"][data-palette="nord"] body { background-color: #eceff4; --sidebar-bg: #e5e9f0; --nav-bg: #e5e9f0; }
+  html[data-theme="light"][data-palette="gruvbox"],
+  html[data-theme="light"][data-palette="gruvbox"] body { background-color: #fbf1c7; --sidebar-bg: #f2e5bc; --nav-bg: #ebdbb2; }
+
+  /* Dark Palettes Critical Backgrounds */
   html[data-theme="dark"],
   html[data-theme="dark"] body {
       background-color: #282a36;
       color-scheme: dark;
-  }
-  [data-theme="dark"] {
       --sidebar-bg: #282a36;
+      --nav-bg: #21222c;
   }
+  html[data-theme="dark"][data-palette="default"],
+  html[data-theme="dark"][data-palette="default"] body { background-color: #111827; --sidebar-bg: #111827; --nav-bg: #0b1120; }
+  html[data-theme="dark"][data-palette="tokyo-night"],
+  html[data-theme="dark"][data-palette="tokyo-night"] body { background-color: #1a1b26; --sidebar-bg: #16161e; --nav-bg: #13141c; }
+  html[data-theme="dark"][data-palette="solarized"],
+  html[data-theme="dark"][data-palette="solarized"] body { background-color: #002b36; --sidebar-bg: #00252f; --nav-bg: #001f27; }
+  html[data-theme="dark"][data-palette="catppuccin"],
+  html[data-theme="dark"][data-palette="catppuccin"] body { background-color: #1e1e2e; --sidebar-bg: #181825; --nav-bg: #11111b; }
+  html[data-theme="dark"][data-palette="nord"],
+  html[data-theme="dark"][data-palette="nord"] body { background-color: #2e3440; --sidebar-bg: #292e39; --nav-bg: #242933; }
+  html[data-theme="dark"][data-palette="gruvbox"],
+  html[data-theme="dark"][data-palette="gruvbox"] body { background-color: #282828; --sidebar-bg: #1d2021; --nav-bg: #1d2021; }
+  html[data-theme="dark"][data-palette="monokai"],
+  html[data-theme="dark"][data-palette="monokai"] body { background-color: #272822; --sidebar-bg: #1e1f1a; --nav-bg: #1e1f1a; }
+  html[data-theme="dark"][data-palette="one-dark"],
+  html[data-theme="dark"][data-palette="one-dark"] body { background-color: #282c34; --sidebar-bg: #21252b; --nav-bg: #1d2026; }
+
   html.preload-no-transition *,
   html.preload-no-transition *::before,
   html.preload-no-transition *::after {

@@ -1,0 +1,770 @@
+/* ==========================================================================
+ * Multi-Theme Palette Definitions (Light & Dark)
+ * 透過 [data-theme="light|dark"] 與 [data-palette="<id>"] 組合覆寫 Tailwind v4 與語意變數
+ * 預留跨頁面複用架構：任何引入此檔的頁面皆可直接套用相同色票
+ * ========================================================================== */
+
+@layer base {
+  /* ------------------------------------------------------------------------
+   * 預設基礎值：Light Mode + Classic (default)
+   * ------------------------------------------------------------------------ */
+  :root,
+  [data-theme="light"],
+  [data-theme="light"][data-palette="default"] {
+    color-scheme: light;
+
+    --bg-color: #ffffff;
+    --surface-white: #ffffff;
+    --text-color: #111827;
+    --sidebar-bg: #f9fafb;
+    --card-bg: #ffffff;
+    --border-color: #e5e7eb;
+    --input-bg: #ffffff;
+    --input-text: #111827;
+    --modal-content-bg: #ffffff;
+    --input-group-text-bg: #f3f4f6;
+    --scrollbar-thumb: #bdbdbd;
+    --scrollbar-thumb-hover: #9ca3af;
+    --link-color: #2563eb;
+    --link-hover-color: #1d4ed8;
+    --nav-bg: #f9fafb;
+    --sidebar-link-color: #374151;
+    --sidebar-link-active: #2563eb;
+    --sidebar-link-hover: #111827;
+    --sidebar-item-border: rgba(0, 0, 0, 0.05);
+  }
+
+  /* ------------------------------------------------------------------------
+   * Light Mode: GitHub Light (Primer)
+   * ------------------------------------------------------------------------ */
+  [data-theme="light"][data-palette="github-light"] {
+    --color-gray-900: #1f2328;
+    --color-gray-800: #24292f;
+    --color-gray-700: #32383f;
+    --color-gray-600: #57606a;
+    --color-gray-500: #656d76;
+    --color-gray-400: #8c959f;
+    --color-gray-300: #d0d7de;
+    --color-gray-200: #d8dee4;
+    --color-gray-100: #eaeef2;
+    --color-gray-50: #f6f8fa;
+
+    --color-blue-900: #0a3069;
+    --color-blue-800: #0550ae;
+    --color-blue-700: #0969da;
+    --color-blue-600: #0969da;
+    --color-blue-500: #218bff;
+    --color-blue-400: #54aeff;
+    --color-blue-200: #b6e3ff;
+    --color-blue-100: #ddf4ff;
+    --color-blue-50: #eff8ff;
+
+    --bg-color: #ffffff;
+    --surface-white: #ffffff;
+    --text-color: #1f2328;
+    --sidebar-bg: #f6f8fa;
+    --card-bg: #ffffff;
+    --border-color: #d0d7de;
+    --input-bg: #ffffff;
+    --input-text: #1f2328;
+    --modal-content-bg: #ffffff;
+    --input-group-text-bg: #f6f8fa;
+    --scrollbar-thumb: #c5ccd4;
+    --scrollbar-thumb-hover: #8c959f;
+    --link-color: #0969da;
+    --link-hover-color: #0550ae;
+    --nav-bg: #f6f8fa;
+    --sidebar-link-color: #24292f;
+    --sidebar-link-active: #0969da;
+    --sidebar-link-hover: #1f2328;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Light Mode: Tokyo Night Day
+   * ------------------------------------------------------------------------ */
+  [data-theme="light"][data-palette="tokyo-night"] {
+    --color-gray-900: #3760bf;
+    --color-gray-800: #343b58;
+    --color-gray-700: #40486a;
+    --color-gray-600: #6172b0;
+    --color-gray-500: #6c77a3;
+    --color-gray-400: #8990b3;
+    --color-gray-300: #b4b9ce;
+    --color-gray-200: #c8cddf;
+    --color-gray-100: #d5d6db;
+    --color-gray-50: #d9dbe2;
+
+    --color-blue-900: #1e3a8a;
+    --color-blue-800: #2457a7;
+    --color-blue-700: #2364c7;
+    --color-blue-600: #2e7de9;
+    --color-blue-500: #3d8ef5;
+    --color-blue-400: #5a9ef8;
+    --color-blue-200: #c5d6f5;
+    --color-blue-100: #d5e1f7;
+    --color-blue-50: #e6eefc;
+
+    --bg-color: #e1e2e7;
+    --surface-white: #e1e2e7;
+    --text-color: #343b58;
+    --sidebar-bg: #d5d6db;
+    --card-bg: #e9eaef;
+    --border-color: #b4b9ce;
+    --input-bg: #ecedf2;
+    --input-text: #343b58;
+    --modal-content-bg: #e9eaef;
+    --input-group-text-bg: #d5d6db;
+    --scrollbar-thumb: #aeb4ca;
+    --scrollbar-thumb-hover: #8990b3;
+    --link-color: #2e7de9;
+    --link-hover-color: #1d5fc4;
+    --nav-bg: #d5d6db;
+    --sidebar-link-color: #343b58;
+    --sidebar-link-active: #2e7de9;
+    --sidebar-link-hover: #1f2335;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Light Mode: Solarized Light
+   * ------------------------------------------------------------------------ */
+  [data-theme="light"][data-palette="solarized"] {
+    --color-gray-900: #073642;
+    --color-gray-800: #586e75;
+    --color-gray-700: #586e75;
+    --color-gray-600: #657b83;
+    --color-gray-500: #839496;
+    --color-gray-400: #93a1a1;
+    --color-gray-300: #d3cbb7;
+    --color-gray-200: #e2dbc6;
+    --color-gray-100: #eee8d5;
+    --color-gray-50: #f4eedc;
+
+    --color-blue-900: #0b4f6c;
+    --color-blue-800: #176295;
+    --color-blue-700: #1d74b3;
+    --color-blue-600: #268bd2;
+    --color-blue-500: #2aa198;
+    --color-blue-400: #3ba9e0;
+    --color-blue-200: #d5e6ed;
+    --color-blue-100: #e4efee;
+    --color-blue-50: #f2f7f4;
+
+    --bg-color: #fdf6e3;
+    --surface-white: #fdf6e3;
+    --text-color: #586e75;
+    --sidebar-bg: #eee8d5;
+    --card-bg: #fdf6e3;
+    --border-color: #d3cbb7;
+    --input-bg: #fffdf5;
+    --input-text: #073642;
+    --modal-content-bg: #fdf6e3;
+    --input-group-text-bg: #eee8d5;
+    --scrollbar-thumb: #c9c0a8;
+    --scrollbar-thumb-hover: #93a1a1;
+    --link-color: #268bd2;
+    --link-hover-color: #1d74b3;
+    --nav-bg: #eee8d5;
+    --sidebar-link-color: #586e75;
+    --sidebar-link-active: #268bd2;
+    --sidebar-link-hover: #073642;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Light Mode: Catppuccin Latte
+   * ------------------------------------------------------------------------ */
+  [data-theme="light"][data-palette="catppuccin"] {
+    --color-gray-900: #4c4f69;
+    --color-gray-800: #4c4f69;
+    --color-gray-700: #5c5f77;
+    --color-gray-600: #6c6f85;
+    --color-gray-500: #7c7f93;
+    --color-gray-400: #8c8fa1;
+    --color-gray-300: #bcc0cc;
+    --color-gray-200: #ccd0da;
+    --color-gray-100: #e6e9ef;
+    --color-gray-50: #e9ecf2;
+
+    --color-blue-900: #1e3a8a;
+    --color-blue-800: #1e4ed8;
+    --color-blue-700: #1b58d9;
+    --color-blue-600: #1e66f5;
+    --color-blue-500: #7287fd;
+    --color-blue-400: #7287fd;
+    --color-blue-200: #cfd9fb;
+    --color-blue-100: #dfe6fd;
+    --color-blue-50: #edf1fe;
+
+    --bg-color: #eff1f5;
+    --surface-white: #eff1f5;
+    --text-color: #4c4f69;
+    --sidebar-bg: #e6e9ef;
+    --card-bg: #f6f7fa;
+    --border-color: #bcc0cc;
+    --input-bg: #f8f9fc;
+    --input-text: #4c4f69;
+    --modal-content-bg: #f6f7fa;
+    --input-group-text-bg: #e6e9ef;
+    --scrollbar-thumb: #acb0be;
+    --scrollbar-thumb-hover: #8c8fa1;
+    --link-color: #1e66f5;
+    --link-hover-color: #1b58d9;
+    --nav-bg: #e6e9ef;
+    --sidebar-link-color: #5c5f77;
+    --sidebar-link-active: #1e66f5;
+    --sidebar-link-hover: #4c4f69;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Light Mode: Nord Snow Storm
+   * ------------------------------------------------------------------------ */
+  [data-theme="light"][data-palette="nord"] {
+    --color-gray-900: #2e3440;
+    --color-gray-800: #3b4252;
+    --color-gray-700: #434c5e;
+    --color-gray-600: #4c566a;
+    --color-gray-500: #616e88;
+    --color-gray-400: #7b88a1;
+    --color-gray-300: #c8d0e0;
+    --color-gray-200: #d8dee9;
+    --color-gray-100: #e5e9f0;
+    --color-gray-50: #e8ecf2;
+
+    --color-blue-900: #2e4057;
+    --color-blue-800: #3f5a7c;
+    --color-blue-700: #4c6c94;
+    --color-blue-600: #5e81ac;
+    --color-blue-500: #81a1c1;
+    --color-blue-400: #88c0d0;
+    --color-blue-200: #d3e0ec;
+    --color-blue-100: #e1ebf4;
+    --color-blue-50: #edf3f8;
+
+    --bg-color: #eceff4;
+    --surface-white: #eceff4;
+    --text-color: #2e3440;
+    --sidebar-bg: #e5e9f0;
+    --card-bg: #f4f6f9;
+    --border-color: #c8d0e0;
+    --input-bg: #f7f9fb;
+    --input-text: #2e3440;
+    --modal-content-bg: #f4f6f9;
+    --input-group-text-bg: #e5e9f0;
+    --scrollbar-thumb: #b9c3d4;
+    --scrollbar-thumb-hover: #7b88a1;
+    --link-color: #5e81ac;
+    --link-hover-color: #4c6c94;
+    --nav-bg: #e5e9f0;
+    --sidebar-link-color: #3b4252;
+    --sidebar-link-active: #5e81ac;
+    --sidebar-link-hover: #2e3440;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Light Mode: Gruvbox Light
+   * ------------------------------------------------------------------------ */
+  [data-theme="light"][data-palette="gruvbox"] {
+    --color-gray-900: #282828;
+    --color-gray-800: #3c3836;
+    --color-gray-700: #504945;
+    --color-gray-600: #665c54;
+    --color-gray-500: #7c6f64;
+    --color-gray-400: #928374;
+    --color-gray-300: #d5c4a1;
+    --color-gray-200: #e2d3b3;
+    --color-gray-100: #ebdbb2;
+    --color-gray-50: #f2e5bc;
+
+    --color-blue-900: #064552;
+    --color-blue-800: #075566;
+    --color-blue-700: #076678;
+    --color-blue-600: #076678;
+    --color-blue-500: #458588;
+    --color-blue-400: #458588;
+    --color-blue-200: #cde0db;
+    --color-blue-100: #dfe9e2;
+    --color-blue-50: #edf2ea;
+
+    --bg-color: #fbf1c7;
+    --surface-white: #fbf1c7;
+    --text-color: #3c3836;
+    --sidebar-bg: #f2e5bc;
+    --card-bg: #fdf6d8;
+    --border-color: #d5c4a1;
+    --input-bg: #fff9e2;
+    --input-text: #282828;
+    --modal-content-bg: #fdf6d8;
+    --input-group-text-bg: #ebdbb2;
+    --scrollbar-thumb: #c5b38f;
+    --scrollbar-thumb-hover: #928374;
+    --link-color: #076678;
+    --link-hover-color: #064552;
+    --nav-bg: #ebdbb2;
+    --sidebar-link-color: #504945;
+    --sidebar-link-active: #076678;
+    --sidebar-link-hover: #282828;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Dark Mode 預設：Dracula（維持向後相容）
+   * ------------------------------------------------------------------------ */
+  [data-theme="dark"],
+  [data-theme="dark"][data-palette="dracula"] {
+    color-scheme: dark;
+
+    --color-gray-900: #282a36;
+    --color-gray-800: #383a59;
+    --color-gray-700: #44475a;
+    --color-gray-600: #6272a4;
+    --color-gray-500: #6272a4;
+    --color-gray-400: #aeb9d6;
+    --color-gray-300: #daddf2;
+    --color-gray-200: #eaecf7;
+    --color-gray-100: #f8f8f2;
+    --color-gray-50: #ffffff;
+
+    --color-blue-900: #3c2f63;
+    --color-blue-800: #513e85;
+    --color-blue-700: #a277f4;
+    --color-blue-600: #bd93f9;
+    --color-blue-500: #ff79c6;
+    --color-blue-400: #ff79c6;
+    --color-blue-200: #e5d4ff;
+    --color-blue-100: #f3ecff;
+
+    --bg-color: #282a36;
+    --text-color: #f8f8f2;
+    --sidebar-bg: #282a36;
+    --card-bg: #383a59;
+    --border-color: #6272a4;
+    --input-bg: #44475a;
+    --input-text: #f8f8f2;
+    --modal-content-bg: #383a59;
+    --input-group-text-bg: #383a59;
+    --scrollbar-thumb: #44475a;
+    --scrollbar-thumb-hover: #6272a4;
+    --link-color: #8be9fd;
+    --link-hover-color: #bd93f9;
+    --nav-bg: #21222c;
+    --sidebar-link-color: #daddf2;
+    --sidebar-link-active: #bd93f9;
+    --sidebar-link-hover: #ffffff;
+    --sidebar-item-border: rgba(255, 255, 255, 0.06);
+  }
+
+  /* ------------------------------------------------------------------------
+   * Dark Mode: Classic (Tailwind Default Slate/Gray + Blue)
+   * ------------------------------------------------------------------------ */
+  [data-theme="dark"][data-palette="default"] {
+    --color-gray-900: #111827;
+    --color-gray-800: #1f2937;
+    --color-gray-700: #374151;
+    --color-gray-600: #4b5563;
+    --color-gray-500: #6b7280;
+    --color-gray-400: #9ca3af;
+    --color-gray-300: #d1d5db;
+    --color-gray-200: #e5e7eb;
+    --color-gray-100: #f3f4f6;
+    --color-gray-50: #f9fafb;
+
+    --color-blue-900: #1e3a8a;
+    --color-blue-800: #1e40af;
+    --color-blue-700: #1d4ed8;
+    --color-blue-600: #2563eb;
+    --color-blue-500: #3b82f6;
+    --color-blue-400: #60a5fa;
+    --color-blue-200: #bfdbfe;
+    --color-blue-100: #dbeafe;
+
+    --bg-color: #111827;
+    --text-color: #f3f4f6;
+    --sidebar-bg: #111827;
+    --card-bg: #1f2937;
+    --border-color: #374151;
+    --input-bg: #374151;
+    --input-text: #f9fafb;
+    --modal-content-bg: #1f2937;
+    --input-group-text-bg: #1f2937;
+    --scrollbar-thumb: #374151;
+    --scrollbar-thumb-hover: #4b5563;
+    --link-color: #60a5fa;
+    --link-hover-color: #93c5fd;
+    --nav-bg: #0b1120;
+    --sidebar-link-color: #d1d5db;
+    --sidebar-link-active: #60a5fa;
+    --sidebar-link-hover: #ffffff;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Dark Mode: Tokyo Night
+   * ------------------------------------------------------------------------ */
+  [data-theme="dark"][data-palette="tokyo-night"] {
+    --color-gray-900: #1a1b26;
+    --color-gray-800: #24283b;
+    --color-gray-700: #2f3549;
+    --color-gray-600: #414868;
+    --color-gray-500: #565f89;
+    --color-gray-400: #787c99;
+    --color-gray-300: #a9b1d6;
+    --color-gray-200: #c0caf5;
+    --color-gray-100: #dce3ff;
+    --color-gray-50: #f0f4ff;
+
+    --color-blue-900: #223055;
+    --color-blue-800: #2e437a;
+    --color-blue-700: #5a82d6;
+    --color-blue-600: #7aa2f7;
+    --color-blue-500: #7dcfff;
+    --color-blue-400: #7dcfff;
+    --color-blue-200: #c0d6ff;
+    --color-blue-100: #e0ebff;
+
+    --bg-color: #1a1b26;
+    --text-color: #c0caf5;
+    --sidebar-bg: #16161e;
+    --card-bg: #24283b;
+    --border-color: #414868;
+    --input-bg: #292e42;
+    --input-text: #c0caf5;
+    --modal-content-bg: #24283b;
+    --input-group-text-bg: #24283b;
+    --scrollbar-thumb: #3b4261;
+    --scrollbar-thumb-hover: #565f89;
+    --link-color: #7aa2f7;
+    --link-hover-color: #7dcfff;
+    --nav-bg: #13141c;
+    --sidebar-link-color: #a9b1d6;
+    --sidebar-link-active: #7aa2f7;
+    --sidebar-link-hover: #dce3ff;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Dark Mode: Solarized Dark
+   * ------------------------------------------------------------------------ */
+  [data-theme="dark"][data-palette="solarized"] {
+    --color-gray-900: #002b36;
+    --color-gray-800: #073642;
+    --color-gray-700: #0e4654;
+    --color-gray-600: #3b5c66;
+    --color-gray-500: #586e75;
+    --color-gray-400: #657b83;
+    --color-gray-300: #93a1a1;
+    --color-gray-200: #b8c2be;
+    --color-gray-100: #eee8d5;
+    --color-gray-50: #fdf6e3;
+
+    --color-blue-900: #0b4157;
+    --color-blue-800: #145b7d;
+    --color-blue-700: #1e73b0;
+    --color-blue-600: #268bd2;
+    --color-blue-500: #2aa198;
+    --color-blue-400: #3ca4e6;
+    --color-blue-200: #b8ddf5;
+    --color-blue-100: #dceefa;
+
+    --bg-color: #002b36;
+    --text-color: #eee8d5;
+    --sidebar-bg: #00252f;
+    --card-bg: #073642;
+    --border-color: #2b525c;
+    --input-bg: #0a404e;
+    --input-text: #eee8d5;
+    --modal-content-bg: #073642;
+    --input-group-text-bg: #073642;
+    --scrollbar-thumb: #2b525c;
+    --scrollbar-thumb-hover: #586e75;
+    --link-color: #268bd2;
+    --link-hover-color: #2aa198;
+    --nav-bg: #001f27;
+    --sidebar-link-color: #93a1a1;
+    --sidebar-link-active: #2aa198;
+    --sidebar-link-hover: #fdf6e3;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Dark Mode: Catppuccin Mocha
+   * ------------------------------------------------------------------------ */
+  [data-theme="dark"][data-palette="catppuccin"] {
+    --color-gray-900: #1e1e2e;
+    --color-gray-800: #2a2b3d;
+    --color-gray-700: #313244;
+    --color-gray-600: #45475a;
+    --color-gray-500: #585b70;
+    --color-gray-400: #9399b2;
+    --color-gray-300: #bac2de;
+    --color-gray-200: #cdd6f4;
+    --color-gray-100: #e2e7fb;
+    --color-gray-50: #f5f7ff;
+
+    --color-blue-900: #2a3559;
+    --color-blue-800: #3b4f8c;
+    --color-blue-700: #6894e8;
+    --color-blue-600: #89b4fa;
+    --color-blue-500: #cba6f7;
+    --color-blue-400: #89dceb;
+    --color-blue-200: #cadcff;
+    --color-blue-100: #e4eeff;
+
+    --bg-color: #1e1e2e;
+    --text-color: #cdd6f4;
+    --sidebar-bg: #181825;
+    --card-bg: #2a2b3d;
+    --border-color: #45475a;
+    --input-bg: #313244;
+    --input-text: #cdd6f4;
+    --modal-content-bg: #2a2b3d;
+    --input-group-text-bg: #2a2b3d;
+    --scrollbar-thumb: #45475a;
+    --scrollbar-thumb-hover: #6c7086;
+    --link-color: #89b4fa;
+    --link-hover-color: #cba6f7;
+    --nav-bg: #11111b;
+    --sidebar-link-color: #bac2de;
+    --sidebar-link-active: #89b4fa;
+    --sidebar-link-hover: #f5f7ff;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Dark Mode: Nord
+   * ------------------------------------------------------------------------ */
+  [data-theme="dark"][data-palette="nord"] {
+    --color-gray-900: #2e3440;
+    --color-gray-800: #3b4252;
+    --color-gray-700: #434c5e;
+    --color-gray-600: #4c566a;
+    --color-gray-500: #616e88;
+    --color-gray-400: #9aa7bd;
+    --color-gray-300: #d8dee9;
+    --color-gray-200: #e5e9f0;
+    --color-gray-100: #eceff4;
+    --color-gray-50: #f7f9fb;
+
+    --color-blue-900: #2d4259;
+    --color-blue-800: #3f5d7d;
+    --color-blue-700: #5e81ac;
+    --color-blue-600: #81a1c1;
+    --color-blue-500: #88c0d0;
+    --color-blue-400: #88c0d0;
+    --color-blue-200: #cbe1ec;
+    --color-blue-100: #e3eff5;
+
+    --bg-color: #2e3440;
+    --text-color: #eceff4;
+    --sidebar-bg: #292e39;
+    --card-bg: #3b4252;
+    --border-color: #4c566a;
+    --input-bg: #434c5e;
+    --input-text: #eceff4;
+    --modal-content-bg: #3b4252;
+    --input-group-text-bg: #3b4252;
+    --scrollbar-thumb: #4c566a;
+    --scrollbar-thumb-hover: #616e88;
+    --link-color: #88c0d0;
+    --link-hover-color: #8fbcbb;
+    --nav-bg: #242933;
+    --sidebar-link-color: #d8dee9;
+    --sidebar-link-active: #88c0d0;
+    --sidebar-link-hover: #ffffff;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Dark Mode: Gruvbox Dark
+   * ------------------------------------------------------------------------ */
+  [data-theme="dark"][data-palette="gruvbox"] {
+    --color-gray-900: #282828;
+    --color-gray-800: #32302f;
+    --color-gray-700: #3c3836;
+    --color-gray-600: #504945;
+    --color-gray-500: #665c54;
+    --color-gray-400: #a89984;
+    --color-gray-300: #d5c4a1;
+    --color-gray-200: #ebdbb2;
+    --color-gray-100: #fbf1c7;
+    --color-gray-50: #fff9e2;
+
+    --color-blue-900: #284140;
+    --color-blue-800: #365c59;
+    --color-blue-700: #458588;
+    --color-blue-600: #689d6a;
+    --color-blue-500: #83a598;
+    --color-blue-400: #83a598;
+    --color-blue-200: #c8ded2;
+    --color-blue-100: #e3efe8;
+
+    --bg-color: #282828;
+    --text-color: #ebdbb2;
+    --sidebar-bg: #1d2021;
+    --card-bg: #32302f;
+    --border-color: #504945;
+    --input-bg: #3c3836;
+    --input-text: #fbf1c7;
+    --modal-content-bg: #32302f;
+    --input-group-text-bg: #32302f;
+    --scrollbar-thumb: #504945;
+    --scrollbar-thumb-hover: #7c6f64;
+    --link-color: #83a598;
+    --link-hover-color: #fabd2f;
+    --nav-bg: #1d2021;
+    --sidebar-link-color: #d5c4a1;
+    --sidebar-link-active: #fabd2f;
+    --sidebar-link-hover: #fbf1c7;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Dark Mode: Monokai
+   * ------------------------------------------------------------------------ */
+  [data-theme="dark"][data-palette="monokai"] {
+    --color-gray-900: #272822;
+    --color-gray-800: #32332c;
+    --color-gray-700: #3e3d32;
+    --color-gray-600: #575648;
+    --color-gray-500: #75715e;
+    --color-gray-400: #a59f85;
+    --color-gray-300: #cfcfc2;
+    --color-gray-200: #e6e6dc;
+    --color-gray-100: #f8f8f2;
+    --color-gray-50: #ffffff;
+
+    --color-blue-900: #234752;
+    --color-blue-800: #2d6270;
+    --color-blue-700: #429bb3;
+    --color-blue-600: #52b8d4;
+    --color-blue-500: #66d9ef;
+    --color-blue-400: #a6e22e;
+    --color-blue-200: #c4eef7;
+    --color-blue-100: #e3f7fc;
+
+    --bg-color: #272822;
+    --text-color: #f8f8f2;
+    --sidebar-bg: #1e1f1a;
+    --card-bg: #32332c;
+    --border-color: #49483e;
+    --input-bg: #3e3d32;
+    --input-text: #f8f8f2;
+    --modal-content-bg: #32332c;
+    --input-group-text-bg: #32332c;
+    --scrollbar-thumb: #49483e;
+    --scrollbar-thumb-hover: #75715e;
+    --link-color: #66d9ef;
+    --link-hover-color: #a6e22e;
+    --nav-bg: #1e1f1a;
+    --sidebar-link-color: #cfcfc2;
+    --sidebar-link-active: #a6e22e;
+    --sidebar-link-hover: #f8f8f2;
+  }
+
+  /* ------------------------------------------------------------------------
+   * Dark Mode: One Dark
+   * ------------------------------------------------------------------------ */
+  [data-theme="dark"][data-palette="one-dark"] {
+    --color-gray-900: #282c34;
+    --color-gray-800: #2c313c;
+    --color-gray-700: #353b45;
+    --color-gray-600: #4b5263;
+    --color-gray-500: #5c6370;
+    --color-gray-400: #828997;
+    --color-gray-300: #abb2bf;
+    --color-gray-200: #c8ccd4;
+    --color-gray-100: #dcdfe4;
+    --color-gray-50: #f0f2f5;
+
+    --color-blue-900: #1e3552;
+    --color-blue-800: #2b4e78;
+    --color-blue-700: #4589cf;
+    --color-blue-600: #61afef;
+    --color-blue-500: #56b6c2;
+    --color-blue-400: #61afef;
+    --color-blue-200: #bdddfb;
+    --color-blue-100: #dfeffd;
+
+    --bg-color: #282c34;
+    --text-color: #abb2bf;
+    --sidebar-bg: #21252b;
+    --card-bg: #2c313c;
+    --border-color: #3e4451;
+    --input-bg: #353b45;
+    --input-text: #dcdfe4;
+    --modal-content-bg: #2c313c;
+    --input-group-text-bg: #2c313c;
+    --scrollbar-thumb: #3e4451;
+    --scrollbar-thumb-hover: #5c6370;
+    --link-color: #61afef;
+    --link-hover-color: #56b6c2;
+    --nav-bg: #1d2026;
+    --sidebar-link-color: #abb2bf;
+    --sidebar-link-active: #61afef;
+    --sidebar-link-hover: #dcdfe4;
+  }
+
+  /* 讓原生 checkbox / radio 勾選色隨主題強調色同步 */
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-blue-600);
+  }
+}
+
+/* 頂部導覽列隨 theme 與 palette 同步切換 */
+.top-navbar {
+  background-color: var(--nav-bg);
+  border-bottom-color: var(--border-color);
+}
+
+/* 非純白 Light 主題：覆寫 .bg-white 表層背景而不影響 text-white */
+html[data-theme="light"][data-palette="tokyo-night"] .bg-white,
+html[data-theme="light"][data-palette="solarized"] .bg-white,
+html[data-theme="light"][data-palette="catppuccin"] .bg-white,
+html[data-theme="light"][data-palette="nord"] .bg-white,
+html[data-theme="light"][data-palette="gruvbox"] .bg-white {
+  background-color: var(--surface-white);
+}
+
+/* 非純白 Light 主題中，輸入框給予微幅提亮的表層色以區隔底色 */
+html[data-theme="light"][data-palette="tokyo-night"] input.bg-white,
+html[data-theme="light"][data-palette="tokyo-night"] select.bg-white,
+html[data-theme="light"][data-palette="tokyo-night"] textarea.bg-white,
+html[data-theme="light"][data-palette="tokyo-night"] .form-control,
+html[data-theme="light"][data-palette="solarized"] input.bg-white,
+html[data-theme="light"][data-palette="solarized"] select.bg-white,
+html[data-theme="light"][data-palette="solarized"] textarea.bg-white,
+html[data-theme="light"][data-palette="solarized"] .form-control,
+html[data-theme="light"][data-palette="catppuccin"] input.bg-white,
+html[data-theme="light"][data-palette="catppuccin"] select.bg-white,
+html[data-theme="light"][data-palette="catppuccin"] textarea.bg-white,
+html[data-theme="light"][data-palette="catppuccin"] .form-control,
+html[data-theme="light"][data-palette="nord"] input.bg-white,
+html[data-theme="light"][data-palette="nord"] select.bg-white,
+html[data-theme="light"][data-palette="nord"] textarea.bg-white,
+html[data-theme="light"][data-palette="nord"] .form-control,
+html[data-theme="light"][data-palette="gruvbox"] input.bg-white,
+html[data-theme="light"][data-palette="gruvbox"] select.bg-white,
+html[data-theme="light"][data-palette="gruvbox"] textarea.bg-white,
+html[data-theme="light"][data-palette="gruvbox"] .form-control {
+  background-color: var(--input-bg);
+}
+
+/* 調色盤選單樣式 */
+.palette-dropdown {
+  background-color: var(--modal-content-bg);
+  border-color: var(--border-color);
+  color: var(--text-color);
+}
+
+.palette-option {
+  color: var(--text-color);
+}
+
+.palette-option:hover {
+  background-color: var(--color-gray-100);
+}
+
+html[data-theme="dark"] .palette-option:hover {
+  background-color: var(--color-gray-700);
+}
+
+.palette-option[aria-checked="true"] {
+  background-color: var(--color-gray-100);
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .palette-option[aria-checked="true"] {
+  background-color: var(--color-gray-700);
+}

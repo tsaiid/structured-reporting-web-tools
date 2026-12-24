@@ -1,29 +1,4 @@
-:root {
-  --bg-color: #ffffff;
-  --text-color: #212529;
-  --sidebar-bg: #f8f9fa;
-  --card-bg: #ffffff;
-  --border-color: #dee2e6;
-  --input-bg: #ffffff;
-  --input-text: #495057;
-  --modal-content-bg: #ffffff;
-  --scrollbar-thumb: #bdbdbd;
-  --scrollbar-thumb-hover: #a8a8a8;
-}
-
-html[data-theme="dark"] {
-  --bg-color: #282a36;
-  --text-color: #f8f8f2;
-  --sidebar-bg: #282a36;
-  --card-bg: #383a59;
-  --border-color: #6272a4;
-  --input-bg: #44475a;
-  --input-text: #f8f8f2;
-  --modal-content-bg: #383a59;
-  --input-group-text-bg: var(--card-bg);
-  --scrollbar-thumb: #44475a;
-  --scrollbar-thumb-hover: #6272a4;
-}
+/* Theme color variables are defined centrally in palettes.css */
 
 /* Custom breakpoint for sidebar labels */
 @media (max-width: 1499.98px) {
@@ -88,7 +63,7 @@ body {
 
 .sidebar .nav-link {
   font-weight: 500;
-  color: #333;
+  color: var(--sidebar-link-color, #333);
   padding: .5rem 1rem;
   /* Increased from .2rem */
   white-space: nowrap;
@@ -97,19 +72,11 @@ body {
 }
 
 .sidebar .nav-item {
-  border-bottom: 1px solid rgba(0, 0, 0, .05);
-}
-
-html[data-theme="dark"] .sidebar .nav-item {
-  border-bottom: 1px solid rgba(255, 255, 255, .05);
+  border-bottom: 1px solid var(--sidebar-item-border, rgba(0, 0, 0, .05));
 }
 
 .sidebar .nav-item:last-child {
   border-bottom: none;
-}
-
-html[data-theme="dark"] .sidebar .nav-link {
-  color: #b0b0b0;
 }
 
 .sidebar .nav-link .feather {
@@ -118,15 +85,11 @@ html[data-theme="dark"] .sidebar .nav-link {
 }
 
 .sidebar .nav-link.active {
-  color: #007bff;
-}
-
-html[data-theme="dark"] .sidebar .nav-link.active {
-  color: #3794ff;
+  color: var(--sidebar-link-active, #007bff);
 }
 
 html[data-theme="dark"] .sidebar .nav-link:hover {
-  color: #fff;
+  color: var(--sidebar-link-hover, #fff);
 }
 
 .sidebar .nav-link:hover .feather,
@@ -229,11 +192,11 @@ html[data-theme="dark"] pre {
 }
 
 html[data-theme="dark"] a {
-  color: #66b0ff;
+  color: var(--link-color, #66b0ff);
 }
 
 html[data-theme="dark"] a:hover {
-  color: #8cc5ff;
+  color: var(--link-hover-color, #8cc5ff);
 }
 
 html[data-theme="dark"] .text-dark {

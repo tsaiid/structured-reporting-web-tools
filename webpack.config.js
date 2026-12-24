@@ -101,7 +101,7 @@ module.exports = (env, argv) => {
           priority: 20,
         },
         common: {
-          test: /[\\/]src[\\/](js[\\/](common|ajcc_common|theme|neck_ln_helper)\.js|css[\\/](tailwind|ajcc_common|dashboard)\.css)/,
+          test: /[\\/]src[\\/](js[\\/](common|ajcc_common|theme|neck_ln_helper)\.js|css[\\/](tailwind|palettes|ajcc_common|dashboard)\.css)/,
           name: 'common',
           chunks: (chunk) => ajccPages.includes(chunk.name),
           priority: 10,
