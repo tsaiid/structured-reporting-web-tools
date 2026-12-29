@@ -52,9 +52,9 @@ A web-based tool suite for generating structured medical reports, specifically f
 
 ### Prerequisites
 
-*   [mise](https://mise.jdx.dev/) (推薦，專案已於 `.mise.toml` 鎖定 Node.js 22 與 pnpm 12)
+*   [mise](https://mise.jdx.dev/) (推薦，專案已於 `.mise.toml` 鎖定 Node.js 26 與 pnpm 12)
 *   或手動安裝：
-    *   Node.js (v22 LTS 推薦)
+    *   Node.js (v26 LTS 推薦)
     *   pnpm (v12+ 推薦)
 
 ### Installation
